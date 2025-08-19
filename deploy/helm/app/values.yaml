@@ -1,0 +1,38 @@
+image:
+  repository: ghcr.io/ORG/eu-metrics-app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 80
+
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: eu-metrics.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+env:
+  CACHE_TTL_MS: "300000"
+  ECB_BASE_URL: "https://data-api.ecb.europa.eu/service/data"
+  OECD_BASE_URL: "https://stats.oecd.org/sdmx-json/data"
+  EUROSTAT_STATS_BASE: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
+  EUROSTAT_SDMX_BASE: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/3.0/data"
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+imagePullSecrets: []
